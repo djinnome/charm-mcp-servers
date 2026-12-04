@@ -1,0 +1,10 @@
+{
+  "name": "charm-mcp-servers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Biomedical and scientific MCP servers for CHARM tools and agents",
+  "scripts": {
+    "install:all": "for d in *-mcp/; do [ -f \"$d/package.json\" ] && (cd \"$d\" && npm install && npm run build) || true; done",
+    "build:all": "for d in *-mcp/; do [ -f \"$d/package.json\" ] && (cd \"$d\" && npm run build) || true; done"
+  }
+}

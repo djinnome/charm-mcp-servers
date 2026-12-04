@@ -1,0 +1,102 @@
+{
+  "$schema": "./registry.schema.json",
+  "version": 1,
+  "servers": {
+    "medik": {
+      "dir": "medik-mcp",
+      "command": "node",
+      "args": ["medik-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "MediKanren biomedical knowledge graph queries"
+    },
+    "id-finder": {
+      "dir": "id-finder-mcp",
+      "command": "node",
+      "args": ["id-finder-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "Biomedical entity CURIE normalization"
+    },
+    "chembl": {
+      "dir": "chembl-mcp",
+      "command": "node",
+      "args": ["chembl-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "ChEMBL bioactivity and compound lookups"
+    },
+    "clinical-trials": {
+      "dir": "clinicalTrialGov-mcp",
+      "command": "node",
+      "args": ["clinicalTrialGov-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "ClinicalTrials.gov study lookups"
+    },
+    "hpa": {
+      "dir": "hpa-mcp",
+      "command": "node",
+      "args": ["hpa-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "Human Protein Atlas tissue expression lookups"
+    },
+    "dgidb": {
+      "dir": "dgidb-mcp",
+      "command": "node",
+      "args": ["dgidb-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "DGIdb drug-gene interaction lookups"
+    },
+    "string-db": {
+      "dir": "string-db-mcp",
+      "command": "node",
+      "args": ["string-db-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "STRING protein-protein interaction network lookups"
+    },
+    "variant-domain": {
+      "dir": "variant-domain-mcp",
+      "command": "node",
+      "args": ["variant-domain-mcp/dist/index.js"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "Variant domain and functional impact lookups"
+    },
+    "pubmed": {
+      "dir": "pubmed-mcp",
+      "command": "node",
+      "args": ["pubmed-mcp/dist/index.js"],
+      "toolClass": "literature",
+      "effect": "read",
+      "description": "PubMed biomedical literature search and abstract retrieval"
+    },
+    "python": {
+      "dir": "python-mcp",
+      "command": "node",
+      "args": ["python-mcp/dist/index.js"],
+      "toolClass": "compute",
+      "effect": "read",
+      "description": "Sandboxed Docker Python execution (numpy/scipy/pandas/matplotlib)"
+    },
+    "tooluniverse": {
+      "dir": "tooluniverse-mcp",
+      "command": "uv",
+      "args": ["run", "--directory", "tooluniverse-mcp", "charm-tu-mcp"],
+      "toolClass": "observation",
+      "effect": "read",
+      "description": "ToolUniverse biomedical tool suite",
+      "toolOverrides": {
+        "pubmed_*": { "toolClass": "literature" },
+        "europepmc_*": { "toolClass": "literature" },
+        "semantic_scholar_*": { "toolClass": "literature" },
+        "arxiv_*": { "toolClass": "literature" },
+        "biorxiv_*": { "toolClass": "literature" },
+        "medrxiv_*": { "toolClass": "literature" }
+      }
+    }
+  }
+}
