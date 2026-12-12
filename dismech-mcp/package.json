@@ -1,0 +1,19 @@
+{
+  "name": "dismech-mcp",
+  "version": "0.1.0",
+  "description": "Serves the Monarch DisMech disease-mechanism knowledge base (curated YAML with PMID-cited evidence, HP/GO/MONDO/NCIT ontology bindings) as a literature-class MCP tool.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "typescript": "~5.6.2"
+  }
+}

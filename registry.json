@@ -74,6 +74,37 @@
       "effect": "read",
       "description": "PubMed biomedical literature search and abstract retrieval"
     },
+    "wrn-corpus": {
+      "dir": "wrn-corpus-mcp",
+      "command": "node",
+      "args": ["wrn-corpus-mcp/dist/index.js"],
+      "toolClass": "literature",
+      "effect": "read",
+      "description": "Chan 2019 WRN helicase PMC author manuscript, sha256-pinned to its Eigenius artifact. Returns the locator-tagged plain text for span-anchored claims."
+    },
+    "dismech": {
+      "dir": "dismech-mcp",
+      "command": "node",
+      "args": ["dismech-mcp/dist/index.js"],
+      "toolClass": "literature",
+      "effect": "read",
+      "description": "Monarch DisMech disease-mechanism knowledge base (~4200 disorders, PMID-cited evidence, HP/GO/MONDO/NCIT ontology bindings, per-disorder hypothesis bundles). Use list_disorders/fetch_disorder for curated pages and list_hypotheses/fetch_hypothesis for the formal mechanism bundles."
+    },
+    "y0": {
+      "dir": "y0-mcp",
+      "command": "uv",
+      "args": ["run", "--directory", "y0-mcp", "charm-y0-mcp"],
+      "toolClass": "compute",
+      "effect": "read",
+      "description": "y0 causal identification over acyclic directed mixed graphs: ID/IDC verdicts with estimands or hedge witnesses, and implied conditional independencies (testable implications)."
+    },
+    "eigenius": {
+      "url": "${EIGENIUS_MCP_URL:-http://localhost:8080/mcp}",
+      "toolClass": "literature",
+      "effect": "read",
+      "description": "Eigenius kernel (read-only): inspect resources, run EigenQL queries, list branches/institutions, and read layer topology. Kernel-mutating tools are excluded; promotion goes through charmdec_prepare_promotion / record_promotion.",
+      "excludeTools": ["eigenius_load", "eigenius_formalize_document", "eigenius_run_program", "eigenius_run_program_by_iri"]
+    },
     "python": {
       "dir": "python-mcp",
       "command": "node",
